@@ -1,0 +1,34 @@
+{
+  "albumes": [
+    {
+      "titulo": "Discovery",
+      "artista": "Daft Punk",
+      "genero": "Jazz",
+      "anio": 2006,
+      "formato": "CD",
+      "favorito": true,
+      "comentarios": "dsfsfsdfdfd",
+      "id": 6
+    },
+    {
+      "titulo": "Discovery",
+      "artista": "Nirvana",
+      "genero": "Jazz",
+      "anio": 2000,
+      "formato": "Digital",
+      "favorito": true,
+      "comentarios": "sadasdsaadqweqw",
+      "id": 7
+    },
+    {
+      "titulo": "Discovery",
+      "artista": "Daft Punk",
+      "genero": "Jazz",
+      "anio": 2006,
+      "formato": "Vinilo",
+      "favorito": true,
+      "comentarios": "sadadadsadsd",
+      "id": 8
+    }
+  ]
+}
