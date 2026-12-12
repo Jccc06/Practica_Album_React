@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-stone-100 font-sans text-stone-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-700;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-stone-200 bg-white shadow-sm;
+  }
+
+  .campo {
+    @apply block min-h-11 w-full rounded-lg border border-stone-500 bg-white px-3 py-2 font-normal text-stone-900 placeholder:text-stone-600;
+  }
+
+  .aviso-error {
+    @apply rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-900;
+  }
+}

@@ -111,28 +111,34 @@ function App() {
   };
 
   return (
-    <main>
-      <h1>Mi colección de álbumes</h1>
-      <div>
-        <Buscador inicial={busqueda} onBuscar={setBusqueda} />{" "}
-        <Boton onClick={abrirCrear} disabled={modalAbierto}>Nuevo álbum</Boton>{" "}
-        <Boton onClick={() => setRecargar(n => n + 1)} disabled={cargando || modalAbierto}>Recargar</Boton>{" "}
-        <Boton onClick={() => setVista("tabla")} disabled={vista === "tabla"}>Tabla</Boton>{" "}
-        <Boton onClick={() => setVista("tarjetas")} disabled={vista === "tarjetas"}>Tarjetas</Boton>
+    <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-8 sm:py-10">
+      <header className="rounded-2xl bg-teal-950 px-6 py-8 text-white sm:px-10 sm:py-12">
+        <h1 className="border-l-4 border-amber-300 pl-4 text-3xl font-bold tracking-tight sm:text-5xl">Mi colección de álbumes</h1>
+      </header>
+      <div className="panel flex flex-wrap items-end gap-3 p-4 sm:p-5">
+        <Buscador inicial={busqueda} onBuscar={setBusqueda} />
+        <div className="flex flex-wrap gap-2">
+          <Boton variante="principal" onClick={abrirCrear} disabled={modalAbierto}>Nuevo álbum</Boton>
+          <Boton onClick={() => setRecargar(n => n + 1)} disabled={cargando || modalAbierto}>Recargar</Boton>
+        </div>
+        <div className="flex gap-2" role="group" aria-label="Vista de la colección">
+          <Boton variante="vista" onClick={() => setVista("tabla")} disabled={vista === "tabla"}>Tabla</Boton>
+          <Boton variante="vista" onClick={() => setVista("tarjetas")} disabled={vista === "tarjetas"}>Tarjetas</Boton>
+        </div>
       </div>
-      {error && !modalAbierto && <p role="alert">Error: {error}</p>}
+      {error && !modalAbierto && <p className="aviso-error" role="alert">Error: {error}</p>}
       <Modal abierto={modalAbierto} titulo={enEdicion ? "Editar álbum" : "Nuevo álbum"}
         onCerrar={() => { if (!guardando) cerrarModal(); }}>
-        {error && <p role="alert">Error: {error}</p>}
+        {error && <p className="aviso-error" role="alert">Error: {error}</p>}
         <AlbumForm key={enEdicion?.id ?? "nuevo"} inicial={enEdicion ?? undefined}
           guardando={guardando} onGuardar={guardar} onCancelar={cerrarModal} />
       </Modal>
       {modalAbierto ? null : cargando ? <Spinner /> : visibles.length === 0 ? (
-        <p>No hay álbumes que coincidan con «{busqueda}».</p>
+        <p className="panel wrap-anywhere p-8 text-center text-stone-700">No hay álbumes que coincidan con «{busqueda}».</p>
       ) : vista === "tabla" ? (
         <AlbumTable albumes={visibles} onEditar={abrirEditar} onBorrar={borrar} />
       ) : (
-        <div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibles.map(album => <AlbumCard key={album.id} album={album} onEditar={abrirEditar} onBorrar={borrar} />)}
         </div>
       )}

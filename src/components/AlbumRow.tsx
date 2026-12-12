@@ -11,18 +11,18 @@ interface AlbumRowProps {
 export function AlbumRow({ album, indice, onEditar, onBorrar }: AlbumRowProps) {
   return (
 
-    <tr>
+    <tr className="even:bg-stone-50 [&>td]:px-3 [&>td]:py-3">
       <td>{indice + 1}</td>
-      <td>{album.titulo}</td>
+      <td className="font-semibold">{album.titulo}</td>
       <td>{album.artista}</td>
       <td>{album.genero}</td>
       <td>{album.anio}</td>
       <td>{album.formato}</td>
       <td>{album.favorito ? "Sí" : "No"}</td>
       <td>{album.comentarios}</td>
-      <td>
+      <td className="whitespace-nowrap">
         <Boton onClick={() => onEditar(album.id)}>Editar</Boton>{" "}
-        <Boton onClick={() => onBorrar(album.id)}>Borrar</Boton>
+        <Boton variante="peligro" onClick={() => onBorrar(album.id)}>Borrar</Boton>
       </td>
     </tr>
     

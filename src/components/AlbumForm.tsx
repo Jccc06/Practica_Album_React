@@ -72,29 +72,37 @@ export function AlbumForm({ inicial = {}, guardando = false, onGuardar, onCancel
 
   return (
 
-    <form onSubmit={enviar} noValidate>
-      <p><label>Título <input name="titulo" value={valores.titulo} onChange={handleChange} /></label></p>
-      {errores.titulo && <p>{errores.titulo}</p>}
-      <p><label>Artista <input name="artista" value={valores.artista} onChange={handleChange} /></label></p>
-      {errores.artista && <p>{errores.artista}</p>}
-      <p><label>Género <select name="genero" value={valores.genero} onChange={handleChange}>
+    <form onSubmit={enviar} noValidate className="grid gap-5 text-sm font-medium accent-teal-800 sm:grid-cols-2">
+      <div>
+        <label>Título <input className="campo mt-1" name="titulo" value={valores.titulo} onChange={handleChange} /></label>
+        {errores.titulo && <p className="aviso-error mt-1">{errores.titulo}</p>}
+      </div>
+      <div>
+        <label>Artista <input className="campo mt-1" name="artista" value={valores.artista} onChange={handleChange} /></label>
+        {errores.artista && <p className="aviso-error mt-1">{errores.artista}</p>}
+      </div>
+      <div>
+        <label>Género <select className="campo mt-1" name="genero" value={valores.genero} onChange={handleChange}>
         <option value="">Selecciona un género...</option>
         {GENEROS.map(g => <option key={g} value={g}>{g}</option>)}
-      </select></label></p>
-      {errores.genero && <p>{errores.genero}</p>}
-      <p><label>Año <input type="number" name="anio" value={valores.anio} onChange={handleChange} /></label></p>
-      {errores.anio && <p>{errores.anio}</p>}
+        </select></label>
+        {errores.genero && <p className="aviso-error mt-1">{errores.genero}</p>}
+      </div>
+      <div>
+        <label>Año <input className="campo mt-1" type="number" name="anio" value={valores.anio} onChange={handleChange} /></label>
+        {errores.anio && <p className="aviso-error mt-1">{errores.anio}</p>}
+      </div>
 
-      <fieldset>
-        <legend>Formato</legend>
+      <fieldset className="space-x-3">
+        <legend className="mb-2">Formato</legend>
         <label><input type="radio" name="formato" value="CD" checked={valores.formato === "CD"} onChange={handleChange} /> CD</label>{" "}
         <label><input type="radio" name="formato" value="Vinilo" checked={valores.formato === "Vinilo"} onChange={handleChange} /> Vinilo</label>{" "}
         <label><input type="radio" name="formato" value="Digital" checked={valores.formato === "Digital"} onChange={handleChange} /> Digital</label>
       </fieldset>
-      <p><label><input type="checkbox" name="favorito" checked={valores.favorito} onChange={handleChange} /> Favorito</label></p>
-      <p><label>Comentarios <textarea name="comentarios" value={valores.comentarios} onChange={handleChange} /></label></p>
-      <div>
-        <Boton type="submit" cargando={guardando}>Guardar</Boton>{" "}
+      <p className="self-end"><label><input type="checkbox" name="favorito" checked={valores.favorito} onChange={handleChange} /> Favorito</label></p>
+      <label className="sm:col-span-2">Comentarios <textarea className="campo mt-1 min-h-24 resize-y" name="comentarios" value={valores.comentarios} onChange={handleChange} /></label>
+      <div className="flex flex-wrap gap-2 border-t border-stone-200 pt-4 sm:col-span-2">
+        <Boton variante="principal" type="submit" cargando={guardando}>Guardar</Boton>
         <Boton onClick={onCancelar} disabled={guardando}>Cancelar</Boton>
       </div>
     </form>

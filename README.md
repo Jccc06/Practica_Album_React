@@ -10,17 +10,14 @@ Desde la carpeta del proyecto, con Node y npm instalados:
 npm install
 ```
 
-Terminal 1 (dejar abierta):
-
-```bash
-npm run api
-```
-
-Terminal 2 (misma carpeta):
+En la misma terminal, arranca Vite y la API juntos:
 
 ```bash
 npm run dev
 ```
+
+Deja la terminal abierta. La API usa el único archivo `.json` de `datos/`.
+Pulsa `Ctrl+C` para detener ambos procesos. Para arrancar solo la API, usa `npm run api`.
 
 Abrir la URL que muestra Vite (habitualmente http://localhost:5175). La API está en http://localhost:3000/albumes. Para comprobar la compilación, `npm run build`.
 
